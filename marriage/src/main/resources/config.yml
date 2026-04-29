@@ -1,0 +1,48 @@
+# Marriage plugin configuration
+
+# How many seconds a /marriage propose stays open before it auto-expires.
+proposal-timeout-seconds: 60
+
+# Role labels used for chat / tab prefixes. One partner is randomly assigned
+# the first label, the other gets the second. Roles are permanent for the
+# duration of the marriage — the joke depends on people getting stuck.
+roles:
+  primary: "Husband"
+  secondary: "Wife"
+
+# How long the "Bachelor" title sticks after a divorce, in real-world hours.
+bachelor-title-hours: 24
+bachelor-title: "Bachelor"
+
+# Chat / tab prefix format. {role} = "Husband"/"Wife", {partner} = partner name.
+chat-prefix-format: "&7[&d{role} of {partner}&7] &r"
+tab-prefix-format:  "&d[{role}] &r"
+bachelor-prefix-format: "&7[&8{title}&7] &r"
+
+friendly-fire:
+  # If true, partners cannot damage each other (melee, projectiles, splash
+  # potions, etc). This is the joke — they literally can't divorce by axe.
+  enabled: true
+
+separation:
+  # If true, partners take periodic damage when they're too far apart in the
+  # same dimension. The "ball and chain" mechanic.
+  enabled: true
+  # Distance in blocks beyond which damage starts ticking.
+  max-distance: 64
+  # Damage applied each tick (vanilla half-hearts: 1.0 = half a heart).
+  damage-per-tick: 1.0
+  # Seconds between damage ticks.
+  tick-period-seconds: 5
+  # Whether to also apply when one partner is in a different dimension.
+  # Default false — being in the nether shouldn't kill your spouse.
+  cross-dimension: false
+  # Optional warning to the offending player(s) before the first damage tick.
+  warning-message: "&c⚠ You are too far from your spouse. Get closer or take damage."
+
+# Database file relative to the plugin data folder.
+database-file: "marriage.db"
+
+# Minimum seconds between consecutive partner-death broadcasts for the same
+# player. Stops a respawn loop or void-fall chain spamming chat.
+partner-death-cooldown-seconds: 10

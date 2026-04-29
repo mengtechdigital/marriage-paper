@@ -1,0 +1,70 @@
+# Marriage drama broadcasts. Each event picks one line at random.
+# Placeholders:
+#   {a}            — first player's name
+#   {b}            — second player's name
+#   {role_a}       — first player's role label ("Husband" / "Wife")
+#   {role_b}       — second player's role label
+#   {days}         — days married (partner-death only)
+#   {killer}       — killer's name (partner-death only, may be "the void", a mob, etc.)
+
+wedding:
+  - "&d♥ &f{a} and {b} are now married. &7May god help them."
+  - "&d♥ &f{a} ({role_a}) just tied the knot with {b} ({role_b}). &7Witnesses are being interviewed."
+  - "&d♥ &fA wild marriage has appeared. {a} and {b} have entered eternal cohabitation."
+  - "&d♥ &f{a} and {b} got married. &7The bachelor party was probably a disaster."
+  - "&d♥ &fBreaking news: {a} got married to {b}. &7No prenup. Bold."
+  - "&d♥ &fWelcome to the dumpster fire of {a} and {b}'s marriage. &7Tune in next week."
+
+divorce:
+  - "&c✂ &f{a} divorced {b}. &7Reason: irreconcilable differences over diamond storage."
+  - "&c✂ &f{a} and {b} are no longer married. &7The lawyers are circling."
+  - "&c✂ &f{a} just called it off with {b}. &7Custody of the wolves is contested."
+  - "&c✂ &fIt's over. {a} and {b} are getting divorced. &7Awkward."
+  - "&c✂ &f{a} divorced {b}. &7Apparently 'leaving the doors open' was the last straw."
+  - "&c✂ &f{a} divorced {b}. &7They will both be available on the market shortly."
+
+partner-death:
+  - "&8☠ &f{a}'s spouse {b} just died. &7After only {days} days. Tragic."
+  - "&8☠ &f{a} has been widowed. {b} is no longer with us. &7({killer})"
+  - "&8☠ &f{b} died. {a} is in the kitchen crying. &7Send condolences."
+  - "&8☠ &fRIP {b}. {a}, you'll find someone new."
+
+proposal:
+  sent: "&dProposal sent to {b}. &7They have {seconds}s to respond with /m accept or /m deny."
+  received: "&d{a} just proposed to you. &fYou have {seconds}s to /m accept or /m deny."
+  expired: "&7Your proposal to {b} expired."
+  cancelled: "&7Your proposal was cancelled."
+
+errors:
+  not-online: "&cThat player isn't online."
+  self-propose: "&cYou cannot propose to yourself. &7That's just sad."
+  already-married: "&cYou are already married. &7Divorce first."
+  target-already-married: "&c{b} is already married to someone else."
+  no-pending: "&cYou have no pending proposal."
+  no-marriage: "&cYou aren't married."
+  console-only: "&cOnly players can run that."
+  unknown-subcommand: "&cUnknown subcommand. &7Try /m help."
+
+success:
+  divorced: "&7You divorced {b}."
+  proposal-accepted: "&dYou accepted the proposal. Welcome to married life with {b}."
+  proposal-denied: "&7You denied the proposal."
+  bachelor-applied: "&7The world will know you're back on the market for {hours}h."
+
+info:
+  not-married: "&7You are not married. Send a proposal with /m propose <player>."
+  current: "&dMarried to &f{partner} &7({role}) — &7{days} day(s)."
+
+list:
+  header: "&d&lActive marriages on the server"
+  entry: "&7- &f{a} &d♥ &f{b} &7({days}d)"
+  empty: "&7No active marriages on the server. Yet."
+
+help:
+  - "&d&lMarriage commands"
+  - "&7/m propose <player> &8- &fSend a proposal."
+  - "&7/m accept &8- &fAccept a pending proposal."
+  - "&7/m deny &8- &fDeny a pending proposal."
+  - "&7/m divorce &8- &fEnd your marriage."
+  - "&7/m info &8- &fShow your current marriage info."
+  - "&7/m list &8- &fList all active marriages."

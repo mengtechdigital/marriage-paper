@@ -1,0 +1,20 @@
+name: Marriage
+version: ${project.version}
+main: com.marriage.MarriagePlugin
+api-version: '1.21'
+description: Comedic SMP marriage plugin — random Husband/Wife roles, chat prefix, drama broadcasts, friendly-fire immunity, separation damage.
+author: Meng Tech LLC
+
+commands:
+  marriage:
+    description: Marriage commands.
+    usage: /marriage <propose|accept|deny|divorce|info|list|reload>
+    aliases: [m]
+
+permissions:
+  marriage.use:
+    description: Allows using marriage commands.
+    default: true
+  marriage.reload:
+    description: Allows reloading config and messages.
+    default: op
