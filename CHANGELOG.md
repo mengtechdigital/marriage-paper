@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here.
 
+## [1.0.1] — 2026-04-29
+
+### Fixed
+- **Prefix is now visible on LuckPerms-driven servers.** On servers running a chat/tab plugin that reads `%luckperms_prefix%` (DeluxeChat, EssentialsX Chat, TAB, etc.), the chat plugin rebuilds the format from scratch at `EventPriority.HIGHEST` and overwrites our `AsyncPlayerChatEvent#setFormat`, so the marriage label silently disappeared. The plugin now soft-depends on **LuckPerms** and, when present, sets the marriage / bachelor label as a **transient `PrefixNode`** (weight 1000) on the player. Any plugin reading LP's prefix metadata — chat, tab, nameplate, scoreboard — picks it up automatically. The legacy `setFormat` path is retained as a fallback when LuckPerms is absent.
+
+### Build
+- Added `net.luckperms:api:5.4` (`provided`) and the `https://repo.lucko.me/` repository.
+
 ## [1.0.0] — 2026-04-29
 
 Initial release. Comedic SMP marriage plugin — random Husband/Wife roles, chat prefixes, drama broadcasts, friendly-fire immunity between partners, and a separation-damage "ball and chain" mechanic.

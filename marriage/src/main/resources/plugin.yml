@@ -4,6 +4,7 @@ main: com.marriage.MarriagePlugin
 api-version: '1.21'
 description: Comedic SMP marriage plugin — random Husband/Wife roles, chat prefix, drama broadcasts, friendly-fire immunity, separation damage.
 author: Meng Tech LLC
+softdepend: [LuckPerms]
 
 commands:
   marriage:

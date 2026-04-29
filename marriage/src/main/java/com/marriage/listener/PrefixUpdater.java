@@ -6,6 +6,7 @@ import com.marriage.data.MarriageStore;
 import com.marriage.data.NameCache;
 import com.marriage.data.Role;
 import com.marriage.drama.Text;
+import com.marriage.integration.LuckPermsHook;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -35,20 +36,36 @@ public final class PrefixUpdater implements Listener {
     private final MarriageConfig config;
     private final MarriageStore store;
     private final NameCache nameCache;
+    /** Optional — null when LuckPerms isn't installed; we fall back to chat-event setFormat. */
+    private final LuckPermsHook luckPerms;
 
-    public PrefixUpdater(MarriageConfig config, MarriageStore store, NameCache nameCache) {
+    public PrefixUpdater(MarriageConfig config, MarriageStore store,
+                         NameCache nameCache, LuckPermsHook luckPerms) {
         this.config = config;
         this.store = store;
         this.nameCache = nameCache;
+        this.luckPerms = luckPerms;
     }
 
-    /** Recompute and re-apply the tab prefix for one player. */
+    /** Recompute and re-apply the tab prefix and (when available) the LuckPerms transient prefix. */
     public void refresh(Player player) {
         String tabPrefix = computeTabPrefix(player);
         if (tabPrefix == null) {
             player.setPlayerListName(player.getName());
         } else {
             player.setPlayerListName(Text.colorize(tabPrefix) + player.getName());
+        }
+
+        if (luckPerms != null) {
+            // Use the chat-prefix format here — it's the richer one and is
+            // what shows in chat / above-head / tab when a chat or tab plugin
+            // reads %luckperms_prefix%. That's the joke: everyone sees it.
+            String chatPrefix = computeChatPrefix(player);
+            if (chatPrefix == null) {
+                luckPerms.clear(player);
+            } else {
+                luckPerms.apply(player, Text.colorize(chatPrefix));
+            }
         }
     }
 
@@ -60,8 +77,10 @@ public final class PrefixUpdater implements Listener {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
-        // Nothing to clean up — Bukkit drops the player object on quit.
-        // This handler exists so subclasses / future hooks have a hook point.
+        // Drop the LuckPerms transient prefix on disconnect — that's the
+        // intended lifecycle for transient nodes, and it keeps our internal
+        // tracking map from holding stale entries across sessions.
+        if (luckPerms != null) luckPerms.clear(event.getPlayer());
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)

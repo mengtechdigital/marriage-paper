@@ -5,6 +5,7 @@ import com.marriage.data.MarriageStore;
 import com.marriage.data.NameCache;
 import com.marriage.data.SqliteMarriageStore;
 import com.marriage.drama.DramaBroadcaster;
+import com.marriage.integration.LuckPermsHook;
 import com.marriage.listener.DeathDramaListener;
 import com.marriage.listener.FriendlyFireListener;
 import com.marriage.listener.PrefixUpdater;
@@ -47,7 +48,8 @@ public final class MarriagePlugin extends JavaPlugin {
         this.proposals = new ProposalStore();
         NameCache nameCache = new NameCache();
         DramaBroadcaster drama = new DramaBroadcaster(config);
-        this.prefix = new PrefixUpdater(config, store, nameCache);
+        LuckPermsHook luckPerms = LuckPermsHook.attempt(this);
+        this.prefix = new PrefixUpdater(config, store, nameCache, luckPerms);
         this.manager = new MarriageManager(config, store, proposals, drama, prefix, nameCache);
 
         // Listeners
